@@ -28,6 +28,10 @@ jobs:
           test -s _site/index.html
           test -s _site/contact.vcf
           test -s _site/business-card.png
+      - name: Fix responsive visiting card proportions
+        run: |
+          sed -i 's|</style>|.card-image{height:auto;max-width:100%;object-fit:contain}</style>|' _site/index.html
+          grep -qF '.card-image{height:auto;max-width:100%;object-fit:contain}' _site/index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
