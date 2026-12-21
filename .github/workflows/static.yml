@@ -32,6 +32,24 @@ jobs:
         run: |
           sed -i 's|</style>|.card-image{height:auto;max-width:100%;object-fit:contain}</style>|' _site/index.html
           grep -qF '.card-image{height:auto;max-width:100%;object-fit:contain}' _site/index.html
+      - name: Publish Arun digital card
+        run: |
+          mkdir -p _site/arun
+          cp arun/index.html _site/arun/index.html
+          printf '%s\r\n' \
+            'BEGIN:VCARD' \
+            'VERSION:3.0' \
+            'N:Krishnamoorthy;Arun;;;' \
+            'FN:Arun Krishnamoorthy' \
+            'ORG:Future Milez' \
+            'TITLE:Operations Manager' \
+            'TEL;TYPE=CELL,VOICE:+971507401092' \
+            'EMAIL;TYPE=INTERNET,WORK:arun.krishnamoorthy@futuremilez.com' \
+            'URL:https://www.futuremilez.com/' \
+            'ADR;TYPE=WORK:;;Unit No. 1505\, Mazaya Business Avenue BB2\, JLT;Dubai;;;United Arab Emirates' \
+            'END:VCARD' > _site/arun/contact.vcf
+          test -s _site/arun/index.html
+          test -s _site/arun/contact.vcf
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
